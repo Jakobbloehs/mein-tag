@@ -234,20 +234,57 @@ dialog.sheet{background:rgba(24,24,22,.82);-webkit-backdrop-filter:blur(30px) sa
 .vlbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
 .vstop{margin-top:28px;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);display:grid;place-items:center}
 .vstop svg{width:18px;height:18px;fill:var(--ink)}
+
+/* ---------- Übersicht ---------- */
+.hin{padding-top:calc(env(safe-area-inset-top) + 26px)}
+.clockrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px}
+.clock{margin:0;font-size:84px}
+.wxb{display:grid;justify-items:end;gap:0;padding-bottom:8px;text-align:right}
+.wxb svg{width:34px;height:34px;filter:grayscale(.5);opacity:.9}
+.wxb b{font-size:26px;font-weight:300;line-height:1.1;letter-spacing:-.02em}
+.wxb span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.top{margin-top:6px}
+.hero2{position:relative;overflow:hidden;padding:24px 22px 20px!important;border:1px solid rgba(255,255,255,.14)!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important}
+.hero2::before{content:"";position:absolute;width:320px;height:320px;right:-110px;top:-140px;border-radius:50%;background:var(--c);opacity:.38;filter:blur(70px);pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+.hero2::after{content:"";position:absolute;width:220px;height:220px;left:-90px;bottom:-130px;border-radius:50%;background:var(--c);opacity:.18;filter:blur(60px);pointer-events:none}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.15)}}
+.hero2>*{position:relative}
+.hk{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.live{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c);animation:live 2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.ht{font-size:36px;font-weight:300;line-height:1.1;letter-spacing:-.03em;margin:12px 0 0}
+.hb{display:flex;align-items:baseline;flex-wrap:wrap;font-size:56px;font-weight:200;letter-spacing:-.04em;line-height:1;margin:18px 0 0;font-variant-numeric:tabular-nums}
+.hb small{font-size:18px;font-weight:400;letter-spacing:0;color:var(--mute);margin:0 4px 0 3px}
+.hb>span{font-size:14px;font-weight:400;letter-spacing:0;color:var(--mute);margin-left:8px}
+.hs{color:var(--mute);margin-top:6px}
+.hero2 .prog{margin-top:20px;height:2px;border-radius:2px;background:rgba(255,255,255,.12)}
+.hero2 .prog i{height:2px;border-radius:2px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.hero2 .prog i::after{background:#fff;box-shadow:0 0 10px var(--c)}
+.hn{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.hn span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hn i{width:6px;height:6px;border-radius:1px;flex:none}
+.hn b{font-weight:400;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.tmw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.tmw span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+.tmw i{width:6px;height:6px;border-radius:1px;display:inline-block}
+.tmw .tmi{font-weight:400;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-right:10px}
+.tmw span{flex-basis:100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="view" id="v-heute">
 <header class="hin">
-  <div class="meta"><span class="date" id="date"></span><span class="wxs" id="wxs"></span></div>
-  <div class="clock" id="clock">--:--</div>
+  <div class="meta"><span class="date" id="date"></span></div>
+  <div class="clockrow"><div class="clock" id="clock">--:--</div><div class="wxb" id="wxs"></div></div>
   <div class="top"><h1 id="greet">Hallo</h1><button class="play" id="play" hidden aria-label="Briefing vorlesen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Briefing vorlesen</span></button></div>
 </header>
 <main>
-  <section class="nowc" id="nowc"></section>
+  <section class="hero2" id="nowc"></section>
   <section>
-    <h2>Heute <small id="tlsum"></small></h2>
+    <h2>Dein Tag <small id="tlsum"></small></h2>
     <ul class="ag" id="agenda"></ul>
     <div id="agm"></div>
   </section>
@@ -255,12 +292,6 @@ dialog.sheet{background:rgba(24,24,22,.82);-webkit-backdrop-filter:blur(30px) sa
     <h2><span class="ic" style="background:#17151d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Aufgaben <small id="acount"></small></h2>
     <ul id="tasks"></ul>
     <form class="add" id="af"><input id="an" placeholder="Neue Aufgabe" aria-label="Neue Aufgabe"><button class="btn">+</button></form>
-  </section>
-  <section>
-    <h2><span class="ic" style="background:#ffd65c"><svg viewBox="0 0 24 24" fill="none" stroke="#17151d" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span>Wetter <small id="wxcity"></small></h2>
-    <div id="wx"></div>
-    <form class="add" id="cityf"><input id="city" placeholder="Deine Stadt, z. B. Köln" autocomplete="address-level2" aria-label="Stadt"><button class="btn">Wetter holen</button></form>
-    <p class="note" id="wxsrc"></p>
   </section>
 </main>
 </div>
@@ -306,8 +337,14 @@ dialog.sheet{background:rgba(24,24,22,.82);-webkit-backdrop-filter:blur(30px) sa
   </section>
   <section>
     <h2>Feiertage</h2>
-    <select class="fld" id="land" aria-label="Bundesland"><option value="">Bundesland wählen (sonst nur bundesweite)</option><option value="BW">Baden-Württemberg</option><option value="BY">Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Thüringen</option></select>
+    <select class="fld" id="land" aria-label="Bundesland"><option value="">Nur bundesweite Feiertage</option><option value="BW">Baden-Württemberg</option><option value="BY">Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Thüringen</option></select>
     <ul class="tlist" id="hols" style="margin-top:6px"></ul>
+  </section>
+  <section>
+    <h2><span class="ic" style="background:#ffd65c"><svg viewBox="0 0 24 24" fill="none" stroke="#17151d" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span>Wetter-Ort <small id="wxcity"></small></h2>
+    <div id="wx"></div>
+    <form class="add" id="cityf"><input id="city" placeholder="Deine Stadt, z. B. Köln" autocomplete="address-level2" aria-label="Stadt"><button class="btn">Wetter holen</button></form>
+    <p class="note" id="wxsrc"></p>
   </section>
   <section>
     <h2><span class="ic" style="background:#9b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span>Routinen <small id="rcount"></small></h2>
@@ -404,8 +441,8 @@ const BUILTIN=[
 const REPL={werktags:'Mo–Fr',taeglich:'täglich',woechentlich:'wöchentlich','mo-sa':'Mo–Sa',jaehrlich:'jährlich'};
 /* Feiertage */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,x%31+1)}
-const HC={};const NOTLEGAL=['Heiligabend','Silvester'];
-function holsOf(y){const land=(items.settings&&items.settings.land)||'',key=y+land;if(HC[key])return HC[key];
+const HC={};const LAND=()=>{const l=items.settings&&items.settings.land;return l==null?'BW':l};const NOTLEGAL=['Heiligabend','Silvester'];
+function holsOf(y){const land=LAND(),key=y+land;if(HC[key])return HC[key];
   const o={},E=easter(y),off=n=>{const x=new Date(E);x.setDate(x.getDate()+n);return ymd(x)},f=(m,d)=>y+'-'+pad(m)+'-'+pad(d);
   const add=(d,n,l)=>{if(!l||l.split(',').includes(land))o[d]=n};
   add(f(1,1),'Neujahr');add(f(1,6),'Heilige Drei Könige','BW,BY,ST');add(f(3,8),'Frauentag','BE,MV');
@@ -446,7 +483,7 @@ function renderTerms(){
   renderHols();
 }
 function renderHols(){
-  const t0=today(),y=+t0.slice(0,4),land=(items.settings&&items.settings.land)||'';
+  const t0=today(),y=+t0.slice(0,4),land=LAND();
   if(document.activeElement!==$('land'))$('land').value=land;
   const all=[...Object.entries(holsOf(y)),...Object.entries(holsOf(y+1))].filter(([d,n])=>d>=t0&&!NOTLEGAL.includes(n)).slice(0,6);
   $('hols').innerHTML=all.map(([d,n])=>{const x=parseD(d),diff=Math.round((x-parseD(t0))/864e5);
@@ -464,15 +501,20 @@ function renderAgenda(){
     const sb=cur?'läuft gerade':subOf(t);
     return `<li ${t.c==='hol'?'style="--c:'+colOf(t)+';cursor:default"':'data-edit="'+esc(t.id)+'" style="--c:'+colOf(t)+'"'} class="${past?'past':''}${cur?' cur':''}"><span class="tm">${t.t?esc(t.t):'<small>ganztags</small>'}${t.e?'<small>'+esc(t.e)+'</small>':''}</span><span class="bar"></span><span class="ti">${esc(t.title)}${sb?'<small>'+esc(sb)+'</small>':''}</span></li>`};
   $('agenda').innerHTML=ts.length?ts.map(t=>row(t,true)).join(''):'<li style="display:block;cursor:default" class="empty">Heute ist frei.</li>';
-  $('agm').innerHTML=tmw.length?`<p class="dayh" style="margin-top:20px">Morgen</p><ul class="ag">${tmw.map(t=>row(t,false)).join('')}</ul>`:'';
+  $('agm').innerHTML=tmw.length?`<p class="tmw"><span>Morgen</span>${tmw.slice(0,3).map(t=>`<b class="tmi"><i style="background:${colOf(t)}"></i>${esc(t.t||'')} ${esc(t.title)}</b>`).join('')}</p>`:'';
   $('tlsum').textContent=ts.length?ts.length+(ts.length===1?' Termin':' Termine'):'';
   const timed=ts.filter(t=>t.t);
   const cur=timed.find(t=>mins(t.t)<=now&&now<endOf(t)),nx=timed.find(t=>mins(t.t)>now);
-  let h;
+  let h;const after=t=>timed.find(x=>mins(x.t)>=endOf(t));
+  const nextLine=t=>t?`<div class="hn"><span>Danach</span><i style="background:${colOf(t)}"></i><b>${esc(t.title)}</b><em>${esc(t.t)}</em></div>`:'';
+  const big=m=>{m=Math.max(0,Math.round(m));const hh=Math.floor(m/60),mm=m%60;return hh?`${hh}<small>h</small> ${pad(mm)}<small>min</small>`:`${mm}<small>min</small>`};
   if(cur){const f=(now-mins(cur.t))/(endOf(cur)-mins(cur.t));
-    h=`<div class="k">Jetzt</div><div class="t">${esc(cur.title)}</div><div class="s">bis ${esc(cur.e||'')} · noch ${esc(rel(endOf(cur)-now))}</div><div class="prog" style="--c:${colOf(cur)}"><i style="width:${(f*100).toFixed(1)}%"></i></div>`}
-  else if(nx)h=`<div class="k">In ${esc(rel(mins(nx.t)-now))}</div><div class="t">${esc(nx.title)}</div><div class="s">${esc(nx.t)}${nx.e?'–'+esc(nx.e):''}</div>`;
-  else h=`<div class="k">Heute</div><div class="t">Nichts mehr geplant</div><div class="s">Mit + trägst du einen Termin ein.</div>`;
+    $('nowc').style.setProperty('--c',colOf(cur));
+    h=`<div class="hk"><span class="live"></span>Jetzt · ${esc(cur.t)}–${esc(cur.e||'')}</div><div class="ht">${esc(cur.title)}</div><div class="hb">${big(endOf(cur)-now)}<span>übrig</span></div><div class="prog"><i style="width:${(f*100).toFixed(1)}%"></i></div>`+nextLine(after(cur))}
+  else if(nx){$('nowc').style.setProperty('--c',colOf(nx));
+    h=`<div class="hk">Als Nächstes · ${esc(nx.t)}${nx.e?'–'+esc(nx.e):''}</div><div class="ht">${esc(nx.title)}</div><div class="hb"><span style="margin:0 8px 0 0">in</span>${big(mins(nx.t)-now)}</div>`+nextLine(after(nx))}
+  else{$('nowc').style.setProperty('--c','var(--acc)');
+    h=`<div class="hk">Heute</div><div class="ht">Alles erledigt</div><div class="hs">Genieß den Abend. Mit + planst du Neues.</div>`}
   $('nowc').innerHTML=h;
 }
 
@@ -563,7 +605,7 @@ function hero(){
   $('date').textContent=days[n.getDay()]+', '+n.getDate()+'. '+months[n.getMonth()];
   $('greet').textContent=greetFor(n.getHours())+(nm()?', '+nm():'');
   $('clock').textContent=pad(n.getHours())+':'+pad(n.getMinutes());
-  $('wxs').textContent=wx&&wx.data?Math.round(wx.data.temp)+'° '+wx.city:'';
+  $('wxs').innerHTML=wx&&wx.data?`<svg viewBox="0 0 64 64">${icons[wx.data.icon]||icons.teils}</svg><b>${esc(Math.round(wx.data.temp))}°</b><span>${esc(wx.city)}</span>`:'';
 }
 
 function render(){renderTiles();renderAgenda();renderTrain();renderTerms();renderTasks();renderRouts();renderWx();hero()}
