@@ -16,7 +16,7 @@
 <style>
 :root{color-scheme:dark;
 --bg:#000;--surf:#111113;--surf2:#1c1c1f;--line:#232326;--ink:#f5f5f7;--mute:#8e8e93;--dim:#5a5a60;
---acc:#d9b884;--work:#8fb3d9;--gym:#d9b884;--own:#a3b8a0;--sun:#e8cf9a;--r:20px;
+--acc:#d9b884;--work:#8fb3d9;--gym:#d9b884;--own:#a3b8a0;--frei:#7fb5ad;--urlaub:#d49a86;--geb:#c99bb8;--hol:#c98a80;--sun:#e8cf9a;--r:20px;
 --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -177,6 +177,15 @@ li.done .txt{text-decoration:line-through;color:var(--dim)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .rep{font-size:14px;color:var(--mute)}
 
+#skind,#srep{display:grid;grid-template-columns:repeat(3,1fr)}
+#skind button,#srep button{padding:0 6px}
+.tog{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;min-height:52px;border:0;border-radius:14px;background:var(--surf2);padding:0 16px;font-weight:500}
+.tog i{width:46px;height:28px;border-radius:14px;background:#3a3a3e;position:relative;transition:background .2s;flex:none}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog[aria-pressed=true] i{background:var(--acc)}
+.tog[aria-pressed=true] i::after{transform:translateX(18px)}
+[hidden]{display:none!important}
+select.fld{-webkit-appearance:none;appearance:none}
 /* Tab-Leiste */
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,calc(50% - 300px)) calc(6px + env(safe-area-inset-bottom));
   background:rgba(12,12,14,.85);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:20}
@@ -252,6 +261,11 @@ li.done .txt{text-decoration:line-through;color:var(--dim)}
     <button class="btn pri" id="newT" style="width:100%;margin-top:14px">+ Neuer Termin</button>
   </section>
   <section>
+    <h2>Feiertage</h2>
+    <select class="fld" id="land" aria-label="Bundesland"><option value="">Bundesland wählen (sonst nur bundesweite)</option><option value="BW">Baden-Württemberg</option><option value="BY">Bayern</option><option value="BE">Berlin</option><option value="BB">Brandenburg</option><option value="HB">Bremen</option><option value="HH">Hamburg</option><option value="HE">Hessen</option><option value="MV">Mecklenburg-Vorpommern</option><option value="NI">Niedersachsen</option><option value="NW">Nordrhein-Westfalen</option><option value="RP">Rheinland-Pfalz</option><option value="SL">Saarland</option><option value="SN">Sachsen</option><option value="ST">Sachsen-Anhalt</option><option value="SH">Schleswig-Holstein</option><option value="TH">Thüringen</option></select>
+    <ul class="tlist" id="hols" style="margin-top:6px"></ul>
+  </section>
+  <section>
     <h2><span class="ic" style="background:#9b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span>Routinen <small id="rcount"></small></h2>
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-morgen" aria-selected="true">Morgens</button>
@@ -272,11 +286,13 @@ li.done .txt{text-decoration:line-through;color:var(--dim)}
   <div class="lbl">Wann</div>
   <div class="seg" id="sday"><button type="button" data-d="0">Heute</button><button type="button" data-d="1">Morgen</button><button type="button" data-d="2">Übermorgen</button></div>
   <input type="date" class="fld" id="sd" aria-label="Datum" style="margin-top:8px">
-  <div class="row" style="margin-top:10px"><label>Von<input type="time" class="fld" id="st"></label><label>Bis<input type="time" class="fld" id="se"></label></div>
+  <button type="button" class="tog" id="sall" aria-pressed="false">Ganztägig<i></i></button>
+  <div class="row" id="sdrow" style="margin-top:10px;grid-template-columns:1fr" hidden><label>Bis Datum (z. B. Urlaub)<input type="date" class="fld" id="sd2"></label></div>
+  <div class="row" id="strow" style="margin-top:10px"><label>Von<input type="time" class="fld" id="st"></label><label>Bis<input type="time" class="fld" id="se"></label></div>
   <div class="lbl">Wiederholen</div>
-  <div class="seg" id="srep"><button type="button" data-r="">Nie</button><button type="button" data-r="werktags">Mo–Fr</button><button type="button" data-r="taeglich">Täglich</button><button type="button" data-r="woechentlich">Wöchentl.</button></div>
+  <div class="seg" id="srep"><button type="button" data-r="">Nie</button><button type="button" data-r="werktags">Mo–Fr</button><button type="button" data-r="taeglich">Täglich</button><button type="button" data-r="woechentlich">Wöchentl.</button><button type="button" data-r="jaehrlich">Jährlich</button></div>
   <div class="lbl">Art</div>
-  <div class="seg" id="skind"><button type="button" data-c="" style="--c:var(--own)"><i></i>Privat</button><button type="button" data-c="work" style="--c:var(--work)"><i></i>Arbeit</button><button type="button" data-c="gym" style="--c:var(--gym)"><i></i>Sport</button></div>
+  <div class="seg" id="skind"><button type="button" data-c="" style="--c:var(--own)"><i></i>Privat</button><button type="button" data-c="work" style="--c:var(--work)"><i></i>Arbeit</button><button type="button" data-c="gym" style="--c:var(--gym)"><i></i>Sport</button><button type="button" data-c="frei" style="--c:var(--frei)"><i></i>Freizeit</button><button type="button" data-c="urlaub" style="--c:var(--urlaub)"><i></i>Urlaub</button><button type="button" data-c="geb" style="--c:var(--geb)"><i></i>Geburtstag</button></div>
   <button type="button" class="del" id="sdel" hidden>Termin löschen</button>
 </form></dialog>
 <nav class="tabbar" id="tabbar">
@@ -336,31 +352,58 @@ const list=k=>Object.entries(items).filter(([,v])=>v&&v.kind===k).map(([id,v])=>
 /* ---------- Termine ---------- */
 const BUILTIN=[
  {id:'gym',kind:'termin',d:'2026-12-15',t:'18:00',e:'19:00',title:'Gym',rep:'mo-sa',c:'gym'}];
-const REPL={werktags:'Mo–Fr',taeglich:'täglich',woechentlich:'wöchentlich','mo-sa':'Mo–Sa'};
+const REPL={werktags:'Mo–Fr',taeglich:'täglich',woechentlich:'wöchentlich','mo-sa':'Mo–Sa',jaehrlich:'jährlich'};
+/* Feiertage */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return new Date(y,Math.floor(x/31)-1,x%31+1)}
+const HC={};const NOTLEGAL=['Heiligabend','Silvester'];
+function holsOf(y){const land=(items.settings&&items.settings.land)||'',key=y+land;if(HC[key])return HC[key];
+  const o={},E=easter(y),off=n=>{const x=new Date(E);x.setDate(x.getDate()+n);return ymd(x)},f=(m,d)=>y+'-'+pad(m)+'-'+pad(d);
+  const add=(d,n,l)=>{if(!l||l.split(',').includes(land))o[d]=n};
+  add(f(1,1),'Neujahr');add(f(1,6),'Heilige Drei Könige','BW,BY,ST');add(f(3,8),'Frauentag','BE,MV');
+  add(off(-2),'Karfreitag');add(off(0),'Ostersonntag','BB');add(off(1),'Ostermontag');add(f(5,1),'Tag der Arbeit');
+  add(off(39),'Christi Himmelfahrt');add(off(49),'Pfingstsonntag','BB');add(off(50),'Pfingstmontag');add(off(60),'Fronleichnam','BW,BY,HE,NW,RP,SL');
+  add(f(8,15),'Mariä Himmelfahrt','SL');add(f(9,20),'Weltkindertag','TH');add(f(10,3),'Tag der Deutschen Einheit');
+  add(f(10,31),'Reformationstag','BB,HB,HH,MV,NI,SN,ST,SH,TH');add(f(11,1),'Allerheiligen','BW,BY,NW,RP,SL');
+  {const x=new Date(y,10,22);while(x.getDay()!==3)x.setDate(x.getDate()-1);add(ymd(x),'Buß- und Bettag','SN')}
+  add(f(12,24),'Heiligabend');add(f(12,25),'1. Weihnachtstag');add(f(12,26),'2. Weihnachtstag');add(f(12,31),'Silvester');
+  return HC[key]=o}
+const holTerms=d=>{const n=holsOf(+d.slice(0,4))[d];return n?[{id:'hol-'+d,kind:'termin',d,t:'',e:'',title:n,c:'hol'}]:[]};
+const dm=d=>{const x=parseD(d);return x.getDate()+'.'+(x.getMonth()+1)+'.'};
+const subOf=t=>t.c==='hol'?(NOTLEGAL.includes(t.title)?'':'Feiertag'):t.c==='geb'?'Geburtstag':t.d2?'bis '+dm(t.d2):t.rep?(REPL[t.rep]||''):'';
 const terms=()=>list('termin').concat(BUILTIN.filter(b=>!items[b.id]));
 function hits(t,d){
-  if(!t.rep)return t.d===d;
+  if(!t.rep)return t.d2?(d>=t.d&&d<=t.d2):t.d===d;
   if(d<t.d)return false;
   const wd=parseD(d).getDay();
-  if(t.rep==='werktags')return wd>=1&&wd<=5;
+  if(t.rep==='werktags'){const h=holsOf(+d.slice(0,4))[d];return wd>=1&&wd<=5&&!(h&&!NOTLEGAL.includes(h))}
   if(t.rep==='mo-sa')return wd>=1;
   if(t.rep==='woechentlich')return wd===parseD(t.d).getDay();
+  if(t.rep==='jaehrlich')return d.slice(5)===t.d.slice(5);
   return t.rep==='taeglich';
 }
 const titleOn=(t,d)=>t.id==='gym'?'Gym · '+PLAN[parseD(d).getDay()].n:t.title;
-const termsOn=d=>terms().filter(t=>hits(t,d)).map(t=>({...t,title:titleOn(t,d)})).sort((a,b)=>(a.t||'').localeCompare(b.t||''));
+const termsOn=d=>holTerms(d).concat(terms()).filter(t=>hits(t,d)).filter((t,_,all)=>!(t.c==='work'&&all.some(u=>u.c==='urlaub'))).map(t=>({...t,title:titleOn(t,d)})).sort((a,b)=>(a.t||'').localeCompare(b.t||''));
 const todayTerms=()=>termsOn(today());
-const colOf=t=>t.c==='work'?'var(--work)':t.c==='gym'?'var(--gym)':'var(--own)';
+const colOf=t=>['work','gym','frei','urlaub','geb','hol'].includes(t.c)?'var(--'+t.c+')':'var(--own)';
 function renderTerms(){
   const t0=today(),tm=addDays(1);
   const label=d=>{if(d===t0)return 'Heute';if(d===tm)return 'Morgen';const dd=parseD(d);return days[dd.getDay()]+', '+dd.getDate()+'. '+months[dd.getMonth()]};
   let out='';
-  for(let i=0;i<7;i++){const d=addDays(i);const ts=termsOn(d);if(!ts.length)continue;
+  for(let i=0;i<14;i++){const d=addDays(i);const ts=termsOn(d);if(!ts.length)continue;
     out+=`<p class="dayh">${esc(label(d))}</p><ul class="tlist">`+ts.map(t=>
-    `<li data-edit="${esc(t.id)}"><span class="dot" style="background:${colOf(t)}"></span><span class="tm">${esc(t.t||'ganztg.')}${t.e?'<small>bis '+esc(t.e)+'</small>':''}</span><span class="grow"><b>${esc(t.title)}</b>${t.rep?'<br><span class="rep">'+esc(REPL[t.rep]||'')+'</span>':''}</span></li>`).join('')+'</ul>';}
-  $('terms').innerHTML=out||'<p class="empty">Keine Termine in den nächsten 7 Tagen.</p>';
+    `<li ${t.c==='hol'?'style="cursor:default"':'data-edit="'+esc(t.id)+'"'}><span class="dot" style="background:${colOf(t)}"></span><span class="tm">${t.t?esc(t.t):'<small>ganztags</small>'}${t.e?'<small>bis '+esc(t.e)+'</small>':''}</span><span class="grow"><b>${esc(t.title)}</b>${subOf(t)?'<br><span class="rep">'+esc(subOf(t))+'</span>':''}</span></li>`).join('')+'</ul>';}
+  $('terms').innerHTML=out||'<p class="empty">Keine Termine in den nächsten 14 Tagen.</p>';
   $('tcount').textContent=todayTerms().length+' heute';
+  renderHols();
 }
+function renderHols(){
+  const t0=today(),y=+t0.slice(0,4),land=(items.settings&&items.settings.land)||'';
+  if(document.activeElement!==$('land'))$('land').value=land;
+  const all=[...Object.entries(holsOf(y)),...Object.entries(holsOf(y+1))].filter(([d,n])=>d>=t0&&!NOTLEGAL.includes(n)).slice(0,6);
+  $('hols').innerHTML=all.map(([d,n])=>{const x=parseD(d),diff=Math.round((x-parseD(t0))/864e5);
+    return `<li style="cursor:default"><span class="dot" style="background:var(--hol)"></span><span class="tm">${esc(dm(d))}<small>${esc(short[x.getDay()])}</small></span><span class="grow"><b>${esc(n)}</b><br><span class="rep">${diff===0?'heute':diff===1?'morgen':'in '+diff+' Tagen'}</span></span></li>`}).join('');
+}
+$('land').addEventListener('change',()=>put('settings',{...(items.settings||{}),kind:'settings',land:$('land').value}));
 
 /* ---------- Tagesliste ---------- */
 const endOf=t=>t.e?mins(t.e):t.t?mins(t.t)+60:1440;
@@ -369,7 +412,8 @@ function renderAgenda(){
   const n=new Date(),now=n.getHours()*60+n.getMinutes();
   const ts=todayTerms(),tmw=termsOn(addDays(1));
   const row=(t,isT)=>{const past=isT&&t.t&&endOf(t)<=now,cur=isT&&t.t&&mins(t.t)<=now&&now<endOf(t);
-    return `<li data-edit="${esc(t.id)}" class="${past?'past':''}${cur?' cur':''}" style="--c:${colOf(t)}"><span class="tm">${esc(t.t||'Ganzer Tag')}${t.e?'<small>'+esc(t.e)+'</small>':''}</span><span class="bar"></span><span class="ti">${esc(t.title)}${cur?'<small>läuft gerade</small>':t.rep?'<small>'+esc(REPL[t.rep]||'')+'</small>':''}</span></li>`};
+    const sb=cur?'läuft gerade':subOf(t);
+    return `<li ${t.c==='hol'?'style="--c:'+colOf(t)+';cursor:default"':'data-edit="'+esc(t.id)+'" style="--c:'+colOf(t)+'"'} class="${past?'past':''}${cur?' cur':''}"><span class="tm">${t.t?esc(t.t):'<small>ganztags</small>'}${t.e?'<small>'+esc(t.e)+'</small>':''}</span><span class="bar"></span><span class="ti">${esc(t.title)}${sb?'<small>'+esc(sb)+'</small>':''}</span></li>`};
   $('agenda').innerHTML=ts.length?ts.map(t=>row(t,true)).join(''):'<li style="display:block;cursor:default" class="empty">Heute ist frei.</li>';
   $('agm').innerHTML=tmw.length?`<p class="dayh" style="margin-top:20px">Morgen</p><ul class="ag">${tmw.map(t=>row(t,false)).join('')}</ul>`:'';
   $('tlsum').textContent=ts.length?ts.length+(ts.length===1?' Termin':' Termine'):'';
@@ -552,13 +596,14 @@ $('timer').addEventListener('click',e=>{const b=e.target.closest('[data-rest]');
   restEnd=Date.now()+sec*1000;tickRest();restIv=setInterval(tickRest,250)});
 
 /* ---------- Termin eintragen ---------- */
-let edit=null,sRep='',sC='';
+let edit=null,sRep='',sC='',sAll=false;
 const hhmm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
 function syncSeg(){
   const v=$('sd').value;
   document.querySelectorAll('#sday button').forEach(b=>b.setAttribute('aria-pressed',v===addDays(+b.dataset.d)));
   document.querySelectorAll('#srep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===sRep));
   document.querySelectorAll('#skind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sC));
+  $('sall').setAttribute('aria-pressed',sAll);$('strow').hidden=sAll;$('sdrow').hidden=!sAll;
 }
 function openSheet(id){
   const t=id?(items[id]&&items[id].kind==='termin'?items[id]:BUILTIN.find(x=>x.id===id)):null;
@@ -569,7 +614,7 @@ function openSheet(id){
   $('sd').value=t?t.d:today();
   $('st').value=t?(t.t||''):hhmm(start);
   $('se').value=t?(t.e||''):hhmm(start+60);
-  sRep=t?(t.rep||''):'';sC=t?(t.c||''):'';
+  sRep=t?(t.rep||''):'';sC=t?(t.c||''):'';sAll=!!(t&&!t.t);$('sd2').value=t&&t.d2||'';
   $('sdel').hidden=!t;syncSeg();
   $('sheet').showModal();
   if(!t)setTimeout(()=>$('sn').focus(),60);
@@ -584,7 +629,8 @@ $('sheet').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.d!=null)$('sd').value=addDays(+b.dataset.d);
   if(b.dataset.r!=null)sRep=b.dataset.r;
-  if(b.dataset.c!=null)sC=b.dataset.c;
+  if(b.dataset.c!=null){sC=b.dataset.c;if(sC==='geb'){sAll=true;sRep='jaehrlich'}if(sC==='urlaub')sAll=true}
+  if(b.id==='sall')sAll=!sAll;
   syncSeg();
 });
 $('sd').addEventListener('change',syncSeg);
@@ -592,7 +638,8 @@ $('st').addEventListener('change',()=>{const a=$('st').value;if(a&&(!$('se').val
 $('sdel').addEventListener('click',()=>{const k=edit;closeSheet();if(!k)return;BUILTIN.some(x=>x.id===k)?put(k,{kind:'deleted'}):del(k)});
 $('sf').addEventListener('submit',e=>{e.preventDefault();const v=$('sn').value.trim();if(!v){$('sn').focus();return}
   const id=edit||'t'+uid();
-  put(id,{kind:'termin',d:$('sd').value||today(),t:$('st').value,e:$('se').value,rep:sRep,title:v,c:sC});
+  const d=$('sd').value||today(),d2=sAll&&$('sd2').value>d&&!sRep?$('sd2').value:'';
+  put(id,{kind:'termin',d,d2,t:sAll?'':$('st').value,e:sAll?'':$('se').value,rep:sRep,title:v,c:sC});
   closeSheet()});
 
 /* ---------- Start ---------- */
