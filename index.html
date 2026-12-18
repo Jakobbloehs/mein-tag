@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Mein Tag">
-<meta name="theme-color" content="#07080f">
+<meta name="theme-color" content="#15110e">
 <title>Mein Tag</title>
 <meta name="description" content="Persönliches Tages-Dashboard für das Handy: ein Himmel mit Sonne oder Mond zeigt die Tageszeit, eine Zeitleiste zeigt den Tag mit Arbeit und Gym. Darunter das heutige Training zum Abhaken, Wetter, Termine mit Wiederholung, Aufgaben, Routinen und Knöpfe für Staubsauger und Musik über iPhone-Kurzbefehle. Unten eine Tab-Leiste wie in einer App. Ein Knopf liest das Tagesbriefing vor. Ähnlich einem Morgen-Briefing, Fitness-Tracker oder einer Startseite für den Tag.">
 <style>
@@ -235,24 +235,26 @@ input[type=date].fld,input[type=time].fld{-webkit-appearance:none;appearance:non
 .view:not([hidden]) main>*:nth-child(2){animation-delay:.04s}
 .view:not([hidden]) main>*:nth-child(3){animation-delay:.08s}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* ---------- Aurora ---------- */
-:root{--bg:#07080f;--surf:rgba(255,255,255,.07);--surf2:rgba(255,255,255,.09);--surf3:rgba(255,255,255,.14);--line:rgba(255,255,255,.09);--ink:#fff;--mute:rgba(255,255,255,.62);--dim:rgba(255,255,255,.32);--acc:#9fd8ff;--red:#c9b5ff;--work:#7fb8ff;--gym:#ffb37a;--own:#8de0b8}
-body{background:#07080f}
-body::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;filter:blur(60px);
- background:radial-gradient(35% 30% at 20% 15%,#3b4fd8 0,transparent 70%),radial-gradient(35% 30% at 85% 30%,#8a3fd1 0,transparent 70%),radial-gradient(40% 35% at 30% 80%,#0f8f8a 0,transparent 70%),radial-gradient(30% 25% at 90% 90%,#d1557a 0,transparent 70%);opacity:.75}
-.view,.foot{position:relative;z-index:1}
-section{border-radius:28px;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-.hero2{background:rgba(255,255,255,.1)!important}
-.tabbar,.fab{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
-.tabbar button[aria-current=page]{color:#fff;background:rgba(255,255,255,.16)}.fab svg{stroke:#fff}
-.date{color:#c9b5ff}
-dialog.sheet{background:rgba(22,22,34,.78);-webkit-backdrop-filter:blur(40px) saturate(1.6);backdrop-filter:blur(40px) saturate(1.6);border-top:1px solid rgba(255,255,255,.14)}
-.seg,.tabs,.days{background:rgba(255,255,255,.08)}
-.seg button[aria-pressed=true],.tabs button[aria-selected=true],.days button[aria-pressed=true]{background:rgba(255,255,255,.22)}
-.fld,.tog,.del,.add input,.btn,.timer button,.tile{background:rgba(255,255,255,.08)!important}
-.btn.pri{background:rgba(255,255,255,.9)!important;color:#0b0c18}
-.tile svg{background:rgba(159,216,255,.18)}
-.ring circle:first-child{stroke:rgba(255,179,122,.25)}
+/* ---------- Warm ---------- */
+:root{--bg:#15110e;--surf:rgba(255,236,214,.055);--surf2:rgba(255,236,214,.08);--surf3:rgba(255,236,214,.12);--line:rgba(255,236,214,.08);--ink:#f6ece2;--mute:rgba(246,236,226,.55);--dim:rgba(246,236,226,.3);--acc:#f0a678;--red:#f0a678;--work:#9ab7d3;--gym:#f0a678;--own:#a9c8a0;--f:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+body{background:radial-gradient(120% 70% at 80% -10%,rgba(240,166,120,.22),transparent 60%),radial-gradient(90% 60% at -10% 110%,rgba(154,183,211,.12),transparent 60%),#15110e;background-attachment:fixed}
+section{border-radius:30px;border:1px solid rgba(255,236,214,.06)}
+h1{font-weight:600;letter-spacing:-.01em}
+.date{color:var(--acc)}
+.hero2{background:linear-gradient(150deg,rgba(240,166,120,.22),rgba(255,236,214,.04))!important}
+.tabbar,.fab{background:rgba(40,30,24,.6);border-color:rgba(255,236,214,.12)}
+.tabbar button[aria-current=page]{color:var(--acc)}.fab svg{stroke:var(--acc)}
+.play svg{fill:var(--acc)}
+dialog.sheet{background:rgba(34,27,22,.92);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);border-top:1px solid rgba(255,236,214,.12)}
+.seg,.tabs,.days{background:rgba(255,236,214,.07)}
+.seg button[aria-pressed=true],.tabs button[aria-selected=true],.days button[aria-pressed=true]{background:rgba(240,166,120,.28);color:#fff}
+.fld,.tog,.del,.add input,.btn,.timer button,.tile{background:rgba(255,236,214,.07)!important}
+.btn{color:var(--acc)}.btn.pri{background:var(--acc)!important;color:#1d140e}
+.lnk{color:var(--acc)}.tog[aria-pressed=true] i{background:var(--acc)}
+.chk[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.tile svg{background:rgba(240,166,120,.18);stroke:var(--acc)}
+.ring circle:first-child{stroke:rgba(240,166,120,.2)}
+.hero2{border-radius:30px}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
